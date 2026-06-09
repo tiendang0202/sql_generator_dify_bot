@@ -1,0 +1,340 @@
+{
+  "TABLE_START": "dp.omd.application.omd_bi_workspace.f_caresoft_call_agg": {
+    "type": "fact",
+    "description": "Dữ liệu cuộc gọi telesales (hệ thống Caresoft)",
+    "columns": [
+      "call_id: ID cuộc gọi, Call ID | Mã định danh của cuộc gọi (PK của bảng)",
+      "ticket_id: ID ticket, Ticket ID | Mã định danh ticket id trong hệ thống",
+      "ticket_no: Số ticket, Ticket No | Mã định danh ticket no trong hệ thống",
+      "call_status: Trạng thái cuộc gọi | miss: không gặp GT, meetAgent: gặp GT (Có giá trị cụ thể để so sánh)",
+      "call_type_name: Loại cuộc gọi, Call Type | Loại cuộc gọi (Outbound / Inbound) (Có giá trị cụ thể để so sánh)",
+      "is_call_accepted: Cuộc gọi thành công, Call Accepted | Cờ xác định cuộc gọi thành công (=1) (Có giá trị cụ thể để so sánh)",
+      "source_engagement: Nguồn cuộc gọi, Source Engagement | SMART CALL hoặc STANDARD CALL (Có giá trị cụ thể để so sánh)",
+      "engagement_type: Loại tương tác, Engagement Type | Phân loại kiểu tương tác (OUTBOUND, INBOUND, …) (Có giá trị cụ thể để so sánh)",
+      "status_code: Mã trạng thái cuộc gọi, Status Code | Mã trạng thái ghi nhận cuộc gọi (Có giá trị cụ thể để so sánh)",
+      "start_time: Thời gian, thời điểm bắt đầu cuộc gọi | Giới hạn dữ liệu",
+      "end_time: Thời gian, thời điểm kết thúc cuộc gọi | ",
+      "wait_time: Thời gian chờ, Wait Time | Thời gian chờ trước khi kết nối",
+      "hold_time: Thời gian giữ máy, Hold Time | Thời gian giữ máy trong cuộc gọi",
+      "talk_time: Thời gian nói chuyện, Talk Time | Tổng thời lượng hội thoại",
+      "gt_code: Mã khách hàng, Mã code | Mã code định danh khách hàng",
+      "gt_pk: Mã khách hàng, Mã pk | Mã pk định danh khách hàng",
+      "cus_phone: Số điện thoại khách hàng, cus phone | Số điện thoại của khách hàng",
+      "level_gt: Level cuộc gọi | Phân loại cuộc gọi (Có giá trị cụ thể để so sánh)",
+      "level_gt_detail: Level chi tiết cuộc gọi | Phân loại chi tiết cuộc gọi (Có giá trị cụ thể để so sánh)",
+      "sa_id: Mã SA, Sales ID | Mã định danh nhân viên SA gọi điện (Telesales)"
+    ],
+    "conditions": [],
+    "relationships": [
+      "gt_code -> dp.omd.semantic.omd_basedata.vb_omd_profile_gt.gt_code",
+      "sa_id -> dp.omd.semantic.omd_basedata.vb_omd_profile_sa.sa_id"
+    ]
+  },
+  "TABLE_START_P1": "dp.omd.semantic.firebase.f_firebase_merchant_event_pii": {
+    "type": "fact",
+    "description": "Toàn bộ hành vi người dùng trên app Oneshop (Firebase event tracking)",
+    "columns": [
+      "event_params_domain: Domain | lite_pos' là tính năng khác với luồng mua hàng Oneshop (Có giá trị cụ thể để so sánh)",
+      "device_mobile_brand_name: Brand điện thoại, Device Brand | Thương hiệu thiết bị di động (Oppo, iPhone, …) (Có giá trị cụ thể để so sánh)",
+      "device_operating_system: Hệ điều hành, Operating System | Hệ điều hành điện thoại (Android / iOS) (Có giá trị cụ thể để so sánh)",
+      "device_advertising_id: ID quảng cáo, Advertising ID | ID quảng cáo sinh bởi Firebase",
+      "event_params_campaign_id: ID chiến dịch, Campaign ID | Mã chiến dịch marketing",
+      "user_pseudo_id: Firebase User ID, Pseudo ID | ID sinh tự động, đại diện cho người dùng chưa login",
+      "user_session_id: Session ID, Phiên hoạt động | Mã định danh phiên mở app",
+      "user_properties_merchant_code: Mã GT, GT Code | Mã khách hàng (GT); null nếu user chưa đăng nhập",
+      "created_date: Ngày phát sinh record, Created Date | Ngày phát sinh record (Giới hạn dữ liệu - 3M)",
+      "event_name: Tên hành động, Event Name | Hành động được tracking (add_to_cart, purchase, …)",
+      "session_end: Thời điểm đóng app, Session End | Thời điểm đóng app (varchar → cần cast timestamp)",
+      "session_start: Thời điểm mở app, Session Start | Thời điểm mở app (varchar → cần cast timestamp)",
+      "event_timestamp: Thời điểm phát sinh event, Event Timestamp | Thời điểm phát sinh event (UTC → cộng 7h VN)",
+      "session_length_seconds: Thời lượng session, Session Duration (s) | Thời lượng mở app (tính bằng giây)",
+      "app_info_version: Phiên bản app, App Version | Version của app Oneshop",
+      "device_operating_system_version: Phiên bản OS, OS Version | Version của hệ điều hành thiết bị",
+      "event_params_item_code: Thông tin sản phẩm, Offer, Item | Mã sản phẩm trong event",
+      "event_params_item_name: Thông tin sản phẩm, Offer, Item | tên sản phẩm trong event",
+      "event_params_product_type: Thông tin sản phẩm, Offer, Item | loại sản phẩm trong event",
+      "event_params_item_id: Mã sản phẩm, Item ID | Mã định danh sản phẩm trong event hoặc nested item",
+      "items_item_id: Mã sản phẩm, Item ID | Mã định danh sản phẩm trong event hoặc nested item",
+      "items_item_name: Tên sản phẩm, Item Name | Tên sản phẩm hiển thị",
+      "event_params_order_code: Mã đơn hàng, Order Code | Mã đơn hàng liên quan đến event (nếu có)",
+      "event_params_voucher_id: Mã voucher, Voucher ID | Mã voucher hoặc khuyến mãi được áp dụng",
+      "items_item_params_itm_source: Thông tin ITM (Source) | Thông tin chiến dịch hoặc nguồn điều hướng người dùng đến khu vực hiện tại trong app",
+      "items_item_params_itm_medium: Thông tin ITM (Medium) | Thông tin chiến dịch hoặc nguồn điều hướng người dùng đến khu vực hiện tại trong app",
+      "items_item_params_itm_campaign: Thông tin ITM (Campaign) | Thông tin chiến dịch hoặc nguồn điều hướng người dùng đến khu vực hiện tại trong app",
+      "items_item_params_itm_content: Thông tin ITM (Content) | Thông tin chiến dịch hoặc nguồn điều hướng người dùng đến khu vực hiện tại trong app",
+      "items_item_params_itm_term: Thông tin ITM (Term) | Thông tin chiến dịch hoặc nguồn điều hướng người dùng đến khu vực hiện tại trong app",
+      "event_params_itm_source: Thông tin ITM (Source) | Thông tin chiến dịch hoặc nguồn điều hướng người dùng đến khu vực hiện tại trong app",
+      "event_params_itm_medium: Thông tin ITM (Medium) | Thông tin chiến dịch hoặc nguồn điều hướng người dùng đến khu vực hiện tại trong app",
+      "event_params_itm_campaign: Thông tin ITM (Campaign) | Thông tin chiến dịch hoặc nguồn điều hướng người dùng đến khu vực hiện tại trong app",
+      "event_params_itm_content: Thông tin ITM (Content) | Thông tin chiến dịch hoặc nguồn điều hướng người dùng đến khu vực hiện tại trong app"
+    ]
+  },
+  "TABLE_START_P2": "dp.omd.semantic.firebase.f_firebase_merchant_event_pii": {
+    "columns": [
+      "event_params_itm_term: Thông tin ITM (Term) | Thông tin chiến dịch hoặc nguồn điều hướng người dùng đến khu vực hiện tại trong app",
+      "event_params_utm_source: Thông tin UTM (Source) | Nguồn truy cập app (direct, organic, ads, …)",
+      "event_params_utm_medium: Thông tin UTM (Medium) | Nguồn truy cập app (direct, organic, ads, …)",
+      "event_params_utm_campaign: Thông tin UTM (Campaign) | Nguồn truy cập app (direct, organic, ads, …)",
+      "event_params_utm_content: Thông tin UTM (Content) | Nguồn truy cập app (direct, organic, ads, …)",
+      "event_params_utm_term: Thông tin UTM (Term) | Nguồn truy cập app (direct, organic, ads, …)",
+      "event_params_widget_name: Widget (Tên) | Thông tin widget sinh event",
+      "event_params_widget_id: Widget (ID) | Thông tin widget sinh event",
+      "event_params_widget_type: Widget (Loại) | Thông tin widget sinh event",
+      "event_params_screen_name: Màn hình, Screen Name | Màn hình hiển thị trong app nơi event được sinh ra",
+      "traffic_source_name: Nguồn traffic, Traffic Name | Nguồn install app (direct, organic, ads, …)",
+      "traffic_source_medium: Nguồn traffic, Traffic Medium | Nguồn install app (direct, organic, ads, …)",
+      "traffic_source_source: Nguồn traffic, Traffic Source | Nguồn install app (direct, organic, ads, …)"
+    ],
+    "conditions": [],
+    "relationships": [
+      "user_properties_merchant_code -> dp.omd.semantic.omd_basedata.vb_omd_profile_gt.gt_code",
+      "event_params_item_id -> dp.omd.semantic.omd_basedata.vb_omd_profile_product.offer_code",
+      "event_params_order_code -> dp.omd.semantic.omd_basedata.vb_omd_tracking_sale.order_code"
+    ]
+  },
+  "TABLE_START": "dp.omd.semantic.omd_caresoft.f_omd_caresoft_ticket": {
+    "type": "fact",
+    "description": "Dữ liệu ticket chăm sóc khách hàng",
+    "columns": [
+      "sa_code: Code SA, Sales Code | Code của nhân viên SA trong hệ thống (Telesale)",
+      "caresoft_created_at: Thời gian tạo ticket | Thời điểm ticket được tạo (Giới hạn dữ liệu)",
+      "ticket_subject: Nội dung ticket, Ticket Subject | Tiêu đề hoặc nội dung ticket (Có giá trị cụ thể để so sánh)",
+      "ticket_status: Trạng thái ticket, Ticket Status | Trạng thái (Có giá trị cụ thể để so sánh)",
+      "ticket_source: Loại ticket, Ticket Source | Kênh tiếp nhận (Call, Zalo, Facebook, SMS, …) (Có giá trị cụ thể để so sánh)",
+      "comments: Thông tin meta, Bình luận | Ghi chú, nội dung mô tả thêm",
+      "custom_fields: Thông tin mở rộng, Custom fields | Metadata bổ sung",
+      "campaign_zns_result: Kết quả gửi ZNS | Thất bại / Thành công / null"
+    ],
+    "conditions": [],
+    "relationships": [
+      "gt_code -> dp.omd.semantic.omd_basedata.vb_omd_profile_gt.gt_code",
+      "sa_code -> dp.omd.semantic.omd_basedata.vb_omd_profile_sa.sa_code"
+    ]
+  },
+  "TABLE_START": "dp.omd.staging.omd_basedata.f_omd_da_effective_sales_cost": {
+    "type": "fact",
+    "description": "Chi phí hiệu quả bán hàng (bao gồm chi phí ZNS phân bổ)",
+    "columns": [
+      "pk: PK, Key |  (PK của bảng)",
+      "zns_cost_allocated: Chi phí ZNS, ZNS cost | Chi phí gửi ZNS qua zalo"
+    ],
+    "conditions": [],
+    "relationships": []
+  },
+  "TABLE_START": "dp.omd.application.dbt_dremio.rtb_gt_active_hist": {
+    "type": "fact",
+    "description": "Trạng thái hoạt động và phân khúc GT trong luồng RTB theo ngày",
+    "columns": [
+      "day_date: Ngày, Day Date | Ngày trong luồng xử lý RTB (ngày GT hoạt động hoặc được plan call) (Giới hạn dữ liệu)",
+      "gt_code: Mã GT, GT Code | Mã định danh khách hàng (GT)",
+      "gt_group: Nhóm GT, GT Group | Nhóm phân loại GT theo logic RTB (Có giá trị cụ thể để so sánh)",
+      "gt_on_off: GT ON, OFF | Phân loại GT (ON / OFF) (Có giá trị cụ thể để so sánh)",
+      "gt_on_off_detail: GT ON, OFF | Phân loại GT (ON / OFF) chi tiết (Có giá trị cụ thể để so sánh)",
+      "gt_segment: Segment chi tiết GT | Phân khúc GT theo nhóm hành vi (Có giá trị cụ thể để so sánh)",
+      "gt_segment_original: Segment GT | Phân khúc gốc của GT, 1 tháng chỉ có 1 segment (Có giá trị cụ thể để so sánh)",
+      "f_success_engaged: F success, F engaged | Mục tiêu cần đạt số ngày có call thành công (chỉ số hoạt động) (Có giá trị cụ thể để so sánh)"
+    ],
+    "conditions": [],
+    "relationships": [
+      "gt_code -> dp.omd.semantic.omd_basedata.vb_omd_profile_gt.gt_code"
+    ]
+  },
+  "TABLE_START": "dp.omd.application.dbt_dremio.rtb_tele_call_hist": {
+    "type": "fact",
+    "description": "Lịch sử phân bổ và thực hiện call trong chiến dịch RTB",
+    "columns": [
+      "final_zone: Zone (Tele, non_Tele, tele_L2) | Khu vực (zone) của nhân viên sale hoặc telelead (Có giá trị cụ thể để so sánh)",
+      "gt_code: Mã GT, GT Code | Mã định danh khách hàng (GT)",
+      "campaign_id: ID chiến dịch, Campaign ID | ID, Mã chiến dịch RTB",
+      "campaign_name: ID chiến dịch, Campaign ID | Tên chiến dịch RTB",
+      "plan_date: Ngày call, Plan Date | Ngày thực hiện call theo kế hoạch (Giới hạn dữ liệu)",
+      "is_available_call: GT khả dụng để call, Available Call | Cờ GT đủ điều kiện để được call (Có giá trị cụ thể để so sánh)",
+      "is_call: GT được chọn để call, Is Call | Cờ GT đã được đẩy lên Caresoft để thực hiện cuộc gọi (Có giá trị cụ thể để so sánh)",
+      "tele_lead: Tele lead, Lead Call | Người phụ trách (telelead) được gán GT (Có giá trị cụ thể để so sánh)",
+      "total_daily_ticket_capacity: Capacity Telelead, Ticket Capacity | Số lượng cuộc gọi tối đa mỗi ngày của telelead"
+    ],
+    "conditions": [],
+    "relationships": [
+      "gt_code -> dp.omd.semantic.omd_basedata.vb_omd_profile_gt.gt_code",
+      "gt_code -> dp.omd.application.dbt_dremio.rtb_gt_active_hist.gt_code"
+    ]
+  },
+  "TABLE_START": "dp.omd.semantic.omd_basedata.vb_omd_tracking_engagements": {
+    "type": "fact",
+    "description": "Dữ liệu visit/check-in của sale tại cửa hàng GT (cico)",
+    "columns": [
+      "checkin_id: ID check-in, Checkin ID | Mã định danh lượt check-in tại cửa hàng GT",
+      "checkout_id: ID check-out, Checkout ID | Mã định danh lượt check-out của sale tại cửa hàng GT",
+      "checkin_time: Thời điểm check-in | Thời gian bắt đầu visit (Giới hạn dữ liệu)",
+      "checkout_time: Thời điểm check-out | Thời gian kết thúc visit",
+      "duration_m: Thời gian visit, Duration (phút) | Thời lượng visit cửa hàng (phút)",
+      "engaged_date: Ngày visit, Ngày check-in | Ngày diễn ra visit cửa hàng",
+      "is_valid_call: Visit hợp lệ, Valid visit |  (Có giá trị cụ thể để so sánh)",
+      "is_valid_call_accepted: Visit thành công, Accepted visit |  (Có giá trị cụ thể để so sánh)",
+      "merchant_code: Mã GT, GT Code | Mã khách hàng (GT) được visit, tương ứng gt_code",
+      "order_pk: Mã đơn hàng, Order PK | Mã đơn hàng được đặt tại lần visit (nếu có)",
+      "sale_id: Mã Sale, Sale ID | Mã nhân viên sale thực hiện visit"
+    ],
+    "conditions": [],
+    "relationships": [
+      "merchant_code -> dp.omd.semantic.omd_basedata.vb_omd_profile_gt.gt_code",
+      "sale_id -> dp.omd.semantic.omd_basedata.vb_omd_profile_sa.sa_id"
+    ]
+  },
+  "TABLE_START": "dp.omd.semantic.omd_basedata.vb_omd_tracking_promotion": {
+    "type": "fact",
+    "description": "Chi tiết khuyến mãi áp dụng trên đơn hàng hoặc consignment",
+    "columns": [
+      "sponsor_appliedvalue: Khuyến mãi, Voucher, Promotion cost, Discount, Sponsor Value | Giá trị khuyến mãi áp dụng trên đơn hoặc CE",
+      "budgetcode: Ngân sách tổng | Mã ngân sách tổng thời điểm phát sinh đơn hàng",
+      "campaign_budgetcode: Ngân sách tổng, chương trình | Mã ngân sách chương trình thời điểm phát sinh đơn hàng",
+      "sponsorcode: Nhà tài trợ | Mã nhà tài trợ hời điểm phát sinh đơn hàng",
+      "sponsorname: Nhà tài trợ | Tên nhà tài trợ thời điểm phát sinh đơn hàng",
+      "order_code: Order code | Mã code của đơn hàng",
+      "order_pk: Order pk | Mã pk của đơn hàng",
+      "consignmententry_pk: Consignment, CE | Mã pk của consignment (1 đơn hàng có nhiều consignmententry_pk)",
+      "createdts: Ngày tạo đơn hàng | Thời điểm tạo đơn",
+      "promotion_code: Promotion code, prm code | Mã promotion code",
+      "promotion_type: Loại promotion, prm type, promotion type | Loại Promotion: \"Promotion\" = issue voucher, \"DiscountRow\" = giảm giá trực tiếp trên sản phẩm (giá gạch, combo) (Có giá trị cụ thể để so sánh)",
+      "created_month__partition:  | Giới hạn dữ liệu"
+    ],
+    "conditions": [],
+    "relationships": [
+      "promotion_pk -> dp.omd.semantic.omd_basedata.vb_omd_profile_promotion.pk",
+      "order_pk -> dp.omd.semantic.omd_basedata.vb_omd_tracking_sale.order_pk | Ghi chú: Lưu ý",
+      "consignmententry_pk -> dp.omd.semantic.omd_basedata.vb_omd_tracking_sale.consignmententry_pk | Ghi chú: Lưu ý"
+    ]
+  },
+  "TABLE_START": "dp.omd.semantic.omd_basedata.vb_omd_tracking_sale": {
+    "type": "fact",
+    "description": "Chi tiết tất cả giao dịch mua hàng của GT theo consignment entry (CE)",
+    "columns": [
+      "pk: pk | Key của bảng (1 pk có nhiều consignmententry_pk) (PK của bảng)",
+      "gt_code: GT code | Mã code của GT",
+      "gt_pk: GT pk | Mã pk của GT",
+      "order_code: Order code | Mã code của đơn hàng (1 đơn hàng có nhiều CE)",
+      "order_pk: Order pk | Mã pk của đơn hàng (1 đơn hàng có nhiều CE)",
+      "offer_code: Offer code | Mã code của offer (1 đơn hàng có nhiều offer_code)",
+      "offer_pk: Offer pk | Mã pk của offer (1 đơn hàng có nhiều offer_pk)",
+      "combo_code: Combo code | Mã combo (1 đơn hàng có nhiều combo)",
+      "consignmententry_pk: Consignment, CE | Mã pk của consignment (1 đơn hàng có nhiều consignmententry_pk)",
+      "normal_sale_amount: GMV, Doanh thu, Revenue, Doanh số | Doanh thu trước khuyến mãi",
+      "sale_amount: NMV, Doanh thu sau khuyến mãi, Net Sales | Doanh thu sau khi trừ khuyến mãi",
+      "sales_channel: Kênh bán hàng, Sales Channel | Kênh giao dịch (Có giá trị cụ thể để so sánh)",
+      "source_services: Loại dịch vụ, Source Service | Loại CE: SO, RO_RETURN, REPAIR  (Có giá trị cụ thể để so sánh)",
+      "order_is_test: Đơn test | Cờ loại trừ đơn test (Có giá trị cụ thể để so sánh)",
+      "order_is_fake: Đơn giả | Cờ loại trừ đơn fake (Có giá trị cụ thể để so sánh)",
+      "order_created_time: Ngày tạo đơn hàng | Thời điểm tạo đơn",
+      "consignmententry_closed_time: Ngày giao thành công, Ngày đóng đơn, Ngày close | Thời điểm CE giao thành công",
+      "product_final_status_converter_name: Trạng thái đơn hàng | Các trạng thái giao hàng theo Consignment \n(Valid (hiệu lực) là các giá trị Success, 1MG pending, 3PL pending) (Có giá trị cụ thể để so sánh)",
+      "address_delivery_pk: delivery address, Địa chỉ giao hàng | Địa chỉ giao hàng",
+      "warehouse_pk: Kho hàng, Warehouse | Mã kho giao hàng",
+      "supplier_pk: Nhà cung cấp, Supplier | Mã nhà cung cấp",
+      "sa_rep_pk: SA, Sales person | SA chăm sóc GT thời điểm phát sinh đơn hàng",
+      "placed_by_sa_pk: SA, Sales person | SA đặt đơn hàng giúp GT",
+      "created_month__partition:  | Giới hạn dữ liệu"
+    ],
+    "conditions": [
+      "sales_channel: Lưu ý người dùng cần filter phù hợp ngữ cảnh",
+      "source_services: Điều kiện bắt buộc phải có trong SQL: source_service in (SO, RO_RETURN, REPAIR)",
+      "order_is_test: Điều kiện bắt buộc phải có trong SQL: order_is_test = 0",
+      "order_is_fake: Điều kiện bắt buộc phải có trong SQL: order_is_fake = 0"
+    ],
+    "relationships": [
+      "gt_pk -> dp.omd.semantic.omd_basedata.vb_omd_profile_gt.pk",
+      "offer_pk -> dp.omd.semantic.omd_basedata.vb_omd_profile_product.pk",
+      "address_delivery_pk -> dp.omd.semantic.omd_basedata.vb_omd_profile_address.pk",
+      "warehouse_pk -> dp.omd.semantic.omd_basedata.vb_omd_profile_warehouse.pk",
+      "sa_rep_pk -> dp.omd.semantic.omd_basedata.vb_omd_profile_sa.pk",
+      "placed_by_sa_pk -> dp.omd.semantic.omd_basedata.vb_omd_profile_sa.pk",
+      "order_created_time -> dp.omd.semantic.omd_basedata.r_calendar.day",
+      "order_pk -> dp.omd.application.omd_basedata.bau_omd_order360.pk",
+      "consignmententry_pk -> dp.omd.application.omd_basedata.bau_omd_ce_offer_label.consignment_entry_pk"
+    ]
+  },
+  "TABLE_START_P1": "dp.omd.semantic.omd_basedata_sensitive.vb_omd_tracking_sale_sensitive": {
+    "type": "fact",
+    "description": "Bảng tài chính chi tiết đơn hàng (GMV, Profit, Cost, Margin...)",
+    "columns": [
+      "pk: PK, key |  (PK của bảng)",
+      "gmv: GMV Nghiệm Thu | GMV nghiệm thu",
+      "vat_out_ratio: VAT Out Ratio | ",
+      "gmv_after_prm: GMV Sau Khuyến Mãi | GMV sau khuyến mãi",
+      "gmv_before_prm: GMV Trước Khuyến Mãi | GMV trước khuyến mãi",
+      "cogs: Giá Vốn Hàng Bán | Giá vốn hàng bán",
+      "prm_mkt_fund: Promotion Fund MKT | ",
+      "prm_margin_fund: Promotion Fund Margin | ",
+      "prm_trade: Promotion Trade Marketing | Promotion trade marketing",
+      "prm_1mg: Promotion Oneshop | Promotion Oneshop",
+      "prm_seller: Promotion Seller | Promotion seller",
+      "prm_gpr: Promotion GPR | Promotion GPR",
+      "prm_vinshop_loyalty: Promotion Loyalty | Promotion Loyalty",
+      "commissionvalue: Giá Trị Commission | Giá trị commission",
+      "bm_ratio: Back Margin | Back margin và các tỷ lệ liên quan",
+      "bm_ratio_fin: Back Margin | Back margin và các tỷ lệ liên quan",
+      "bm_ratio_sell_out: Back Margin | Back margin và các tỷ lệ liên quan",
+      "back_profit: Back Profit | Back profit",
+      "back_profit_out: Back Profit | Back profit",
+      "bm_for_mt_channel: Back Margin Kênh MT | Back margin kênh MT",
+      "bm_value_fin: Giá Trị Back Margin | Giá trị back margin tính toán tài chính",
+      "bm_value_sell_out: Giá Trị Back Margin | Giá trị back margin tính toán sell-out",
+      "gross_profit: Gross Profit, Doanh Thu Trước Thuế | Doanh thu trước thuế (Gross profit)",
+      "net_profit: Net Profit, Doanh Thu Sau Thuế, PBL | Doanh thu sau thuế (PBL, Net profit)",
+      "budget_gpr: Budget GPR | ",
+      "tp_vlc: Chi Phí Vận Chuyển (Transport Log Cost) | Chi phí vận chuyển biến đổi",
+      "tp_total_weight: Chi Phí Vận Chuyển (Transport Log Cost) | Tổng khối lượng",
+      "dc_lc: Chi Phí Kho Bãi (DC Log Cost) | Chi phí kho bãi (cố định, biến đổi, theo CS, theo KG, tổng)",
+      "dc_flc: Chi Phí Kho Bãi (DC Log Cost) | Chi phí kho bãi (cố định)",
+      "dc_vlc: Chi Phí Kho Bãi (DC Log Cost) | Chi phí kho bãi (biến đổi)",
+      "dc_vlc_cs: Chi Phí Kho Bãi (DC Log Cost) | Chi phí kho bãi biến đổi, theo CS,)",
+      "dc_total_cs: Chi Phí Kho Bãi (DC Log Cost) | Chi phí kho bãi (cố định, biến đổi, theo CS, theo KG, tổng)",
+      "dc_vlc_kg: Chi Phí Kho Bãi (DC Log Cost) | Chi phí kho bãi (biến đổi, theo KG)",
+      "dc_total_weight: Chi Phí Kho Bãi (DC Log Cost) | Chi phí kho bãi (cố định, theo KG)",
+      "logcost_nonretail_ratio: Logcost Non-Retail | Tỷ lệ logcost non-retail",
+      "logcost_nonretail_value: Logcost Non-Retail | Giá trị logcost non-retail",
+      "profit_after_logcost: Doanh Thu Sau Chi Phí Log Cost, PAL | Doanh Thu Sau Chi Phí Log Cost, PAL",
+      "profit_after_variable_logcost: Doanh Thu Sau Chi Phí Log Cost biến đổi, PAVLC | Doanh Thu Sau Chi Phí Log Cost biến đổi, PAVLC",
+      "loyalty_cost: Chi Phí Promotion Loyalty | Chi phí Promotion Loyalty",
+      "sales_cost: Chi Phí Nhân Sự (Sales Cost) | Chi phí nhân sự, cố định và biến đổi",
+      "sales_var_cost: Chi Phí Nhân Sự (Sales Cost) | Chi phí nhân sự, cố định",
+      "sales_fix_cost: Chi Phí Nhân Sự (Sales Cost) | Chi phí nhân sự, biến đổi",
+      "shrinkage_cost: Chi Phí Hỏng Hủy | Chi phí hỏng hủy",
+      "capital_cost: Chi Phí Vốn | Chi phí vốn",
+      "pavllssc: PAVLLSSC | Các chỉ tiêu tài chính tổng hợp",
+      "ebitda: EBITDA | Các chỉ tiêu tài chính tổng hợp",
+      "sa_fixed_cost_allocated: Chi Phí Phân Bổ (Fixed) | Chi phí phân bổ cố định",
+      "sa_var_cost_allocated: Chi Phí Phân Bổ (Var) | Chi phí phân bổ biến đổi",
+      "tele_cost_allocated: Chi Phí Phân Bổ (Tele) | Chi phí phân bổ telesale",
+      "prm_cost_active: Chi Phí Promotion Theo Chiến Dịch | Chi phí promotion cho từng loại campaign (active)",
+      "prm_cost_branding: Chi Phí Promotion Theo Chiến Dịch | Chi phí promotion cho từng loại campaign ( branding)",
+      "prm_cost_cashless: Chi Phí Promotion Theo Chiến Dịch | Chi phí promotion cho từng loại campaign (cashless)"
+    ]
+  },
+  "TABLE_START_P2": "dp.omd.semantic.omd_basedata_sensitive.vb_omd_tracking_sale_sensitive": {
+    "columns": [
+      "prm_cost_gami: Chi Phí Promotion Theo Chiến Dịch | Chi phí promotion cho từng loại campaign (gami)",
+      "prm_cost_livestream: Chi Phí Promotion Theo Chiến Dịch | Chi phí promotion cho từng loại campaign (livestream)",
+      "prm_cost_ecom: Chi Phí Promotion Theo Phòng ban, Ecom | Chi Phí Promotion cho Ecom"
+    ],
+    "conditions": [],
+    "relationships": [
+      "pk -> dp.omd.semantic.omd_basedata.vb_omd_tracking_sale.pk",
+      "pk -> dp.omd.staging.omd_basedata.f_omd_da_effective_sales_cost.pk"
+    ],
+    "formulas": [
+      "PAVLLSS = PAVLC - loyalty_cost - sales_var_cost - shrinkage_cost",
+      "PAVLLSC = PAVLC - loyalty_cost - shrinkage_cost - capital_cost",
+      "PALS = PAL - shrinkage_cost",
+      "PAVC = PAVLC - loyalty_cost - shrinkage_cost - dc_flc - sales_var_cost - sales_fix_cost - tele_cost_allocated - prm_cost_ecom - f_omd_da_effective_sales_cost.zns_cost_allocated",
+      "Other cost = tele_cost_allocated + prm_cost_ecom + f_omd_da_effective_sales_cost.zns_cost_allocated",
+      "PAVCC = PAVLC - loyalty_cost - shrinkage_cost - dc_flc - sales_var_cost - sales_fix_cost - tele_cost_allocated - prm_cost_ecom - f_omd_da_effective_sales_cost.zns_cost_allocated - capital_cost",
+      "MBL = PBL / GMV nghiệm thu",
+      "MAVLC = PAVLC / GMV nghiệm thu",
+      "MAVLLSS = PAVLLSS / GMV nghiệm thu",
+      "MAVLLSC = PAVLLSC / GMV nghiệm thu",
+      "MALS = PALS / GMV nghiệm thu",
+      "MAVC = PAVC / GMV nghiệm thu",
+      "MAVCC = PAVCC / GMV nghiệm thu"
+    ]
+  }
+}

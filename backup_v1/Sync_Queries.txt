@@ -1,0 +1,157 @@
+-- Table 1: dp.omd.semantic.omd_basedata.vb_omd_profile_address
+WITH base AS (SELECT DISTINCT "geo_region_ops", "province_name", "sub_province_name", "district_name" FROM "dp"."omd"."semantic"."omd_basedata"."vb_omd_profile_address" )
+SELECT DISTINCT 'geo_region_ops' AS column_name, CAST("geo_region_ops" AS VARCHAR) AS column_value FROM base WHERE "geo_region_ops" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'province_name' AS column_name, CAST("province_name" AS VARCHAR) AS column_value FROM base WHERE "province_name" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'sub_province_name' AS column_name, CAST("sub_province_name" AS VARCHAR) AS column_value FROM base WHERE "sub_province_name" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'district_name' AS column_name, CAST("district_name" AS VARCHAR) AS column_value FROM base WHERE "district_name" IS NOT NULL;
+
+-- Table 2: dp.omd.semantic.omd_basedata.vb_omd_profile_gt
+WITH base AS (SELECT DISTINCT "gt_status", "gt_level", "gt_format", "gt_subchannel", "is_gt", "is_test", "addr_province_name", "addr_district_name" FROM "dp"."omd"."semantic"."omd_basedata"."vb_omd_profile_gt" )
+SELECT DISTINCT 'gt_status' AS column_name, CAST("gt_status" AS VARCHAR) AS column_value FROM base WHERE "gt_status" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'gt_level' AS column_name, CAST("gt_level" AS VARCHAR) AS column_value FROM base WHERE "gt_level" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'gt_format' AS column_name, CAST("gt_format" AS VARCHAR) AS column_value FROM base WHERE "gt_format" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'gt_subchannel' AS column_name, CAST("gt_subchannel" AS VARCHAR) AS column_value FROM base WHERE "gt_subchannel" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'is_gt' AS column_name, CAST("is_gt" AS VARCHAR) AS column_value FROM base WHERE "is_gt" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'is_test' AS column_name, CAST("is_test" AS VARCHAR) AS column_value FROM base WHERE "is_test" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'addr_province_name' AS column_name, CAST("addr_province_name" AS VARCHAR) AS column_value FROM base WHERE "addr_province_name" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'addr_district_name' AS column_name, CAST("addr_district_name" AS VARCHAR) AS column_value FROM base WHERE "addr_district_name" IS NOT NULL;
+
+-- Table 3: dp.omd.semantic.omd_basedata.vb_omd_profile_product
+WITH base AS (SELECT DISTINCT "cate_main_name_3", "cate_main_name_4", "cate_budget_l1_name", "cate_budget_l2_name" FROM "dp"."omd"."semantic"."omd_basedata"."vb_omd_profile_product" )
+SELECT DISTINCT 'cate_main_name_3' AS column_name, CAST("cate_main_name_3" AS VARCHAR) AS column_value FROM base WHERE "cate_main_name_3" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'cate_main_name_4' AS column_name, CAST("cate_main_name_4" AS VARCHAR) AS column_value FROM base WHERE "cate_main_name_4" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'cate_budget_l1_name' AS column_name, CAST("cate_budget_l1_name" AS VARCHAR) AS column_value FROM base WHERE "cate_budget_l1_name" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'cate_budget_l2_name' AS column_name, CAST("cate_budget_l2_name" AS VARCHAR) AS column_value FROM base WHERE "cate_budget_l2_name" IS NOT NULL;
+
+-- Table 4: dp.omd.semantic.omd_basedata.vb_omd_profile_sa
+WITH base AS (SELECT DISTINCT "sa_type", "sa_status" FROM "dp"."omd"."semantic"."omd_basedata"."vb_omd_profile_sa" )
+SELECT DISTINCT 'sa_type' AS column_name, CAST("sa_type" AS VARCHAR) AS column_value FROM base WHERE "sa_type" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'sa_status' AS column_name, CAST("sa_status" AS VARCHAR) AS column_value FROM base WHERE "sa_status" IS NOT NULL;
+
+-- Table 5: dp.omd.application.omd_basedata.bau_omd_ce_offer_label
+WITH base AS (SELECT DISTINCT "final_label_nghiemthu" FROM "dp"."omd"."application"."omd_basedata"."bau_omd_ce_offer_label" WHERE "created_month__partition" >= current_date - interval '12' month)
+SELECT DISTINCT 'final_label_nghiemthu' AS column_name, CAST("final_label_nghiemthu" AS VARCHAR) AS column_value FROM base WHERE "final_label_nghiemthu" IS NOT NULL;
+
+-- Table 6: dp.omd.application.omd_basedata.bau_omd_order360
+WITH base AS (SELECT DISTINCT "luong_ban_hang", "order_by_app", "order_kpi_green_red", "order_market_type", "order_is_livestream", "order_type", "order_type_nghiemthu", "order_type_nghiemthu_mkt", "order_type_detail", "order_is_place_by_sa", "gt_label_order", "gt_label_active", "gt_label_order_detail", "gt_label_green_red" FROM "dp"."omd"."application"."omd_basedata"."bau_omd_order360" WHERE "created_month__partition" >= current_date - interval '12' month)
+SELECT DISTINCT 'luong_ban_hang' AS column_name, CAST("luong_ban_hang" AS VARCHAR) AS column_value FROM base WHERE "luong_ban_hang" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'order_by_app' AS column_name, CAST("order_by_app" AS VARCHAR) AS column_value FROM base WHERE "order_by_app" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'order_kpi_green_red' AS column_name, CAST("order_kpi_green_red" AS VARCHAR) AS column_value FROM base WHERE "order_kpi_green_red" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'order_market_type' AS column_name, CAST("order_market_type" AS VARCHAR) AS column_value FROM base WHERE "order_market_type" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'order_is_livestream' AS column_name, CAST("order_is_livestream" AS VARCHAR) AS column_value FROM base WHERE "order_is_livestream" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'order_type' AS column_name, CAST("order_type" AS VARCHAR) AS column_value FROM base WHERE "order_type" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'order_type_nghiemthu' AS column_name, CAST("order_type_nghiemthu" AS VARCHAR) AS column_value FROM base WHERE "order_type_nghiemthu" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'order_type_nghiemthu_mkt' AS column_name, CAST("order_type_nghiemthu_mkt" AS VARCHAR) AS column_value FROM base WHERE "order_type_nghiemthu_mkt" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'order_type_detail' AS column_name, CAST("order_type_detail" AS VARCHAR) AS column_value FROM base WHERE "order_type_detail" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'order_is_place_by_sa' AS column_name, CAST("order_is_place_by_sa" AS VARCHAR) AS column_value FROM base WHERE "order_is_place_by_sa" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'gt_label_order' AS column_name, CAST("gt_label_order" AS VARCHAR) AS column_value FROM base WHERE "gt_label_order" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'gt_label_active' AS column_name, CAST("gt_label_active" AS VARCHAR) AS column_value FROM base WHERE "gt_label_active" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'gt_label_order_detail' AS column_name, CAST("gt_label_order_detail" AS VARCHAR) AS column_value FROM base WHERE "gt_label_order_detail" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'gt_label_green_red' AS column_name, CAST("gt_label_green_red" AS VARCHAR) AS column_value FROM base WHERE "gt_label_green_red" IS NOT NULL;
+
+-- Table 7: dp.omd.application.omd_bi_workspace.f_caresoft_call_agg
+WITH base AS (SELECT DISTINCT "call_status", "call_type_name", "is_call_accepted", "source_engagement", "engagement_type", "status_code", "level_gt", "level_gt_detail" FROM "dp"."omd"."application"."omd_bi_workspace"."f_caresoft_call_agg" WHERE "start_time" >= current_date - interval '12' month)
+SELECT DISTINCT 'call_status' AS column_name, CAST("call_status" AS VARCHAR) AS column_value FROM base WHERE "call_status" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'call_type_name' AS column_name, CAST("call_type_name" AS VARCHAR) AS column_value FROM base WHERE "call_type_name" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'is_call_accepted' AS column_name, CAST("is_call_accepted" AS VARCHAR) AS column_value FROM base WHERE "is_call_accepted" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'source_engagement' AS column_name, CAST("source_engagement" AS VARCHAR) AS column_value FROM base WHERE "source_engagement" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'engagement_type' AS column_name, CAST("engagement_type" AS VARCHAR) AS column_value FROM base WHERE "engagement_type" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'status_code' AS column_name, CAST("status_code" AS VARCHAR) AS column_value FROM base WHERE "status_code" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'level_gt' AS column_name, CAST("level_gt" AS VARCHAR) AS column_value FROM base WHERE "level_gt" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'level_gt_detail' AS column_name, CAST("level_gt_detail" AS VARCHAR) AS column_value FROM base WHERE "level_gt_detail" IS NOT NULL;
+
+-- Table 8: dp.omd.semantic.firebase.f_firebase_merchant_event_pii
+WITH base AS (SELECT DISTINCT "event_params_domain", "device_mobile_brand_name", "device_operating_system" FROM "dp"."omd"."semantic"."firebase"."f_firebase_merchant_event_pii" WHERE "created_date" >= current_date - interval '3' month)
+SELECT DISTINCT 'event_params_domain' AS column_name, CAST("event_params_domain" AS VARCHAR) AS column_value FROM base WHERE "event_params_domain" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'device_mobile_brand_name' AS column_name, CAST("device_mobile_brand_name" AS VARCHAR) AS column_value FROM base WHERE "device_mobile_brand_name" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'device_operating_system' AS column_name, CAST("device_operating_system" AS VARCHAR) AS column_value FROM base WHERE "device_operating_system" IS NOT NULL;
+
+-- Table 9: dp.omd.semantic.omd_caresoft.f_omd_caresoft_ticket
+WITH base AS (SELECT DISTINCT "ticket_subject", "ticket_status", "ticket_source" FROM "dp"."omd"."semantic"."omd_caresoft"."f_omd_caresoft_ticket" WHERE "caresoft_created_at" >= current_date - interval '12' month)
+SELECT DISTINCT 'ticket_subject' AS column_name, CAST("ticket_subject" AS VARCHAR) AS column_value FROM base WHERE "ticket_subject" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'ticket_status' AS column_name, CAST("ticket_status" AS VARCHAR) AS column_value FROM base WHERE "ticket_status" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'ticket_source' AS column_name, CAST("ticket_source" AS VARCHAR) AS column_value FROM base WHERE "ticket_source" IS NOT NULL;
+
+-- Table 10: dp.omd.application.dbt_dremio.rtb_gt_active_hist
+WITH base AS (SELECT DISTINCT "gt_group", "gt_on_off", "gt_on_off_detail", "gt_segment", "gt_segment_original", "f_success_engaged" FROM "dp"."omd"."application"."dbt_dremio"."rtb_gt_active_hist" WHERE "day_date" >= current_date - interval '12' month)
+SELECT DISTINCT 'gt_group' AS column_name, CAST("gt_group" AS VARCHAR) AS column_value FROM base WHERE "gt_group" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'gt_on_off' AS column_name, CAST("gt_on_off" AS VARCHAR) AS column_value FROM base WHERE "gt_on_off" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'gt_on_off_detail' AS column_name, CAST("gt_on_off_detail" AS VARCHAR) AS column_value FROM base WHERE "gt_on_off_detail" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'gt_segment' AS column_name, CAST("gt_segment" AS VARCHAR) AS column_value FROM base WHERE "gt_segment" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'gt_segment_original' AS column_name, CAST("gt_segment_original" AS VARCHAR) AS column_value FROM base WHERE "gt_segment_original" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'f_success_engaged' AS column_name, CAST("f_success_engaged" AS VARCHAR) AS column_value FROM base WHERE "f_success_engaged" IS NOT NULL;
+
+-- Table 11: dp.omd.application.dbt_dremio.rtb_tele_call_hist
+WITH base AS (SELECT DISTINCT "final_zone", "is_available_call", "is_call", "tele_lead" FROM "dp"."omd"."application"."dbt_dremio"."rtb_tele_call_hist" WHERE "plan_date" >= current_date - interval '12' month)
+SELECT DISTINCT 'final_zone' AS column_name, CAST("final_zone" AS VARCHAR) AS column_value FROM base WHERE "final_zone" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'is_available_call' AS column_name, CAST("is_available_call" AS VARCHAR) AS column_value FROM base WHERE "is_available_call" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'is_call' AS column_name, CAST("is_call" AS VARCHAR) AS column_value FROM base WHERE "is_call" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'tele_lead' AS column_name, CAST("tele_lead" AS VARCHAR) AS column_value FROM base WHERE "tele_lead" IS NOT NULL;
+
+-- Table 12: dp.omd.semantic.omd_basedata.vb_omd_tracking_engagements
+WITH base AS (SELECT DISTINCT "is_valid_call", "is_valid_call_accepted" FROM "dp"."omd"."semantic"."omd_basedata"."vb_omd_tracking_engagements" WHERE "checkin_time" >= current_date - interval '12' month)
+SELECT DISTINCT 'is_valid_call' AS column_name, CAST("is_valid_call" AS VARCHAR) AS column_value FROM base WHERE "is_valid_call" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'is_valid_call_accepted' AS column_name, CAST("is_valid_call_accepted" AS VARCHAR) AS column_value FROM base WHERE "is_valid_call_accepted" IS NOT NULL;
+
+-- Table 13: dp.omd.semantic.omd_basedata.vb_omd_tracking_promotion
+WITH base AS (SELECT DISTINCT "promotion_type" FROM "dp"."omd"."semantic"."omd_basedata"."vb_omd_tracking_promotion" WHERE "created_month__partition" >= current_date - interval '12' month)
+SELECT DISTINCT 'promotion_type' AS column_name, CAST("promotion_type" AS VARCHAR) AS column_value FROM base WHERE "promotion_type" IS NOT NULL;
+
+-- Table 14: dp.omd.semantic.omd_basedata.vb_omd_tracking_sale
+WITH base AS (SELECT DISTINCT "sales_channel", "source_services", "order_is_test", "order_is_fake", "product_final_status_converter_name" FROM "dp"."omd"."semantic"."omd_basedata"."vb_omd_tracking_sale" WHERE "created_month__partition" >= current_date - interval '12' month)
+SELECT DISTINCT 'sales_channel' AS column_name, CAST("sales_channel" AS VARCHAR) AS column_value FROM base WHERE "sales_channel" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'source_services' AS column_name, CAST("source_services" AS VARCHAR) AS column_value FROM base WHERE "source_services" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'order_is_test' AS column_name, CAST("order_is_test" AS VARCHAR) AS column_value FROM base WHERE "order_is_test" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'order_is_fake' AS column_name, CAST("order_is_fake" AS VARCHAR) AS column_value FROM base WHERE "order_is_fake" IS NOT NULL
+UNION ALL
+SELECT DISTINCT 'product_final_status_converter_name' AS column_name, CAST("product_final_status_converter_name" AS VARCHAR) AS column_value FROM base WHERE "product_final_status_converter_name" IS NOT NULL;

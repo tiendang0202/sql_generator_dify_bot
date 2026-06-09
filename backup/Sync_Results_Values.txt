@@ -1,0 +1,133 @@
+{
+  "TABLE_START": "dp.omd.semantic.omd_basedata.vb_omd_profile_address": {
+    "type": "distinct_values",
+    "values": [
+      "geo_region_ops: Miền Bắc, Miền Nam, Miền Tây, Miền Trung",
+      "province_name: T. Đồng Tháp, T. Lào Cai, T. Đồng Nai, T. Gia Lai, T. Lai Châu, T. Hưng Yên, T. Yên Bái, TP. Cần Thơ, T. Quảng Nam, T. Lạng Sơn, T. Quảng Ngãi, T. Ninh Thuận, Hà Nam, T. Bạc Liêu, T.An Giang, T. Bắc Ninh, T. Lâm Đồng, , T. Đắk Nông, Tỉnh Quảng Ninh, Tỉnh Bà Rịa - Vũng Tàu, T. Sóc Trăng, T. Bình Phước, T. Quảng Bình, Lâm Đồng, T. Long An, T. Cà Mau, T. Bắc Giang, T. Ninh Bình, T. Vĩnh Long, T. Tuyên Quang, TP. Huế, T. Bình Dương, TP. Hồ Chí Minh, T. Hà Tĩnh, T. An Giang, T. Quảng Trị, T. Bà Rịa - Vũng Tàu, T. Đắk Lắk, T. Hà Giang, T. Cao Bằng, T. Bình Định, T. Tây Ninh, T. Điện Biên, T. Nam Định, T. Tiền Giang, T. Quảng Ninh, T. Thái Bình, Thanh Hóa, T. Thanh Hóa, T. Thái Nguyên, T. Vĩnh Phúc, T. Hậu Giang, Khánh Hòa, T. Phú Thọ, T. Hải Dương, T. Bình Thuận, T. Bến Tre, T. Nghệ An, T. Kiên Giang, TP. Hải Phòng, TP. Đà Nẵng, T. Bắc Kạn, Tỉnh Hải Dương, Tỉnh Đồng Nai, T. Sơn La, T. Kon Tum, T. Khánh Hòa, T. Hà Nam, T. Phú Yên, T. Thừa Thiên - Huế, TP. Hà Nội, T. Trà Vinh, T. Hòa Bình",
+      "sub_province_name: T. Cà Mau, T. Bắc Giang, T. Long An, T. Bình Phước, T. Quảng Bình, T. Sóc Trăng, T. Ninh Thuận, T. Bạc Liêu, T. Quảng Nam, T. Quảng Ngãi, T. Lạng Sơn, TP. Cần Thơ, T. Hòa Bình, T. Phú Thọ, T. Hải Dương, T. Bình Thuận, T. Bến Tre, T. Thanh Hóa, T. Hậu Giang, T. Thái Nguyên, T. Vĩnh Phúc, T. Gia Lai, T. Hưng Yên, T. Yên Bái, T. Đồng Tháp, T. Đồng Nai, T. Lào Cai, T. Lai Châu, T. Trà Vinh, T. Bình Dương, T. Ninh Bình, T. Tuyên Quang, TP. Huế, T. Vĩnh Long, T. Thái Bình, T. Quảng Ninh, T. Bắc Ninh, T. Lâm Đồng, T. Đắk Nông, T. Tây Ninh, TP. Hà Nội 1, T. Tiền Giang, T. Nam Định, T. Điện Biên, T. Khánh Hòa, T. Kon Tum, T. Phú Yên, T. Thừa Thiên - Huế, T. Sơn La, T. Hà Nam, TP. Hà Nội 2, T. Kiên Giang, TP. Hải Phòng, T. Nghệ An, T. Bắc Kạn, TP. Đà Nẵng, TP. Hồ Chí Minh, T. Hà Tĩnh, T. An Giang, T. Quảng Trị, T. Bà Rịa - Vũng Tàu, T. Hà Giang, T. Bình Định, T. Đắk Lắk, T. Cao Bằng"
+    ]
+  },
+  "TABLE_START": "dp.omd.semantic.omd_basedata.vb_omd_profile_gt": {
+    "type": "distinct_values",
+    "values": [
+      "addr_province_name: T. Hòa Bình, T. Tây Ninh, T. Điện Biên, TP. Hà Nội, TP. Đà Nẵng, TP. Hải Phòng, T. Nghệ An, T. Sơn La, T. Khánh Hòa, TP. Cần Thơ, T. Quảng Ngãi, T. Lạng Sơn, T. Phú Thọ, T. Đồng Tháp, T. Đồng Nai, T. Hưng Yên, T. Gia Lai, T. Lai Châu, T. Lào Cai, T. Thái Nguyên, T. Thanh Hóa, T. Quảng Ninh, T. Thái Bình, T. Lâm Đồng, T. Bắc Ninh, , T. Cà Mau, T. Vĩnh Long, TP. Huế, T. Ninh Bình, T. Tuyên Quang, TP. Hồ Chí Minh, T. An Giang, T. Hà Tĩnh, T. Quảng Trị, T. Bà Rịa - Vũng Tàu, T. Đắk Lắk, T. Cao Bằng",
+      "gt_format: Liquor Shop, Market Stall, NON_GT_OD_MQR, Shipper, Nhom chuyen doanh, Nha hang cao cap, Karaoke, Virtual GT, Personal and Cosmetic, Cigarette kiosk, Nha hang quoc te, CBNV OM, Horeca, Beverage Store, Consumers, Maternity Babyshop, Kinh doanh online, Nha hang, Billiard, Traditional Grocery Store, Quan gioi tre, Cafe, Nha hang tiec cuoi, Others, Khong phai tap hoa, SA OMRE, Dairy Shop, Canteen truong hoc, Quan an, Nau co, Bisc Confectionery, Nhom khac, Quan nhau",
+      "gt_level: 2, 1, 0",
+      "gt_status: SUSPEND, ACTIVE",
+      "gt_subchannel: B2B-GT-Retailer-Virtual, B2B-MT-Emart, B2B-HORECA-MT, B2B-GT-Retailer-Level-0, B2B-GT-Retailer, B2B-HORECA-MT-SI, B2B-MT-PNS, B2B-C-NR, B2B-MT-SubD, B2B-SPV, B2B-GT-WS-D, B2B-LOG-SERVICE, B2B-GT-SubD-D, B2B-Corporate-WS, B2B_SUBD_VIRTUAL, B2B-MT-WCM",
+      "is_gt: 0, 1",
+      "is_test: 1, 0"
+    ]
+  },
+  "TABLE_START": "dp.omd.semantic.omd_basedata.vb_omd_profile_product": {
+    "type": "distinct_values",
+    "values": [
+      "cate_budget_l1_name: Đồ uống không cồn, Đồ uống có cồn, , Sữa và các SP từ sữa, Hóa mỹ phẩm, Thực phẩm mặn, Thực phẩm ngọt",
+      "cate_budget_l2_name: Đồ uống không cồn, Đồ uống có cồn, , Sữa và các SP từ sữa, Hóa phẩm, Baby, Mỹ phẩm và CS cá nhân, Thực phẩm mặn, Thuốc lá, Thực phẩm ngọt, Thực phẩm đông lạnh, Hàng tươi sống, Văn phòng phẩm",
+      "cate_main_name_3: Chăm sóc cá nhân, Thiết bị điện - điện tử, Đồ thờ cúng, Đồ uống, Thực phẩm, Thuốc lá đốt cháy, Sách và Văn phòng phẩm, Đồ dùng gia đình, Dinh dưỡng",
+      "cate_main_name_4: Sữa và các sản phẩm từ sữa, Chăm sóc sức khỏe, Đồ uống không cồn, Chăm sóc nhà cửa, Đồ uống có cồn, Giặt tẩy, Chăm sóc da mặt, Phụ kiện cá nhân, Chăm sóc răng miệng, Chăm sóc tóc, Chăm sóc phụ nữ, Xả vải, Thực phẩm tươi sống, Đèn và Thiết bị điện, Chăm sóc trẻ em, Thực phẩm khô, Thực phẩm đông lạnh, Thuốc lá điếu, Chăm sóc thân thể, Chăm sóc vệ sinh người lớn tuổi, Hương, Nhang, Trầm, Văn phòng phẩm"
+    ]
+  },
+  "TABLE_START": "dp.omd.semantic.omd_basedata.vb_omd_profile_sa": {
+    "type": "distinct_values",
+    "values": [
+      "sa_status: INACTIVE, ACTIVE",
+      "sa_type: , WH-MOD, CDGM, WH-MEM, SA_OD_MQR, 1MG-DRIVER, ADMIN-SD, SA-SD, TELESALES, RCDH, POS, SA, CDM, RSD, CTVL1, TF, ADMIN, 3PL-DRIVER, SA-NG, CTV_1, CTV_NEW, MEM, MOD, SA-RE, KA, CTVL0, PG, MER-MT, AU"
+    ]
+  },
+  "TABLE_START": "dp.omd.application.omd_basedata.bau_omd_ce_offer_label": {
+    "type": "distinct_values",
+    "values": [
+      "final_label_nghiemthu: ORANGE, , GREEN, #REF!, BLUE, YELLOW, RED, DISCOUNT VALUE >= MSP, D, LABEL GIÁ 138K/THÙNG, DARKGREEN, DARK_GREEN, H, DARK GREEN"
+    ]
+  },
+  "TABLE_START": "dp.omd.application.omd_basedata.bau_omd_order360": {
+    "type": "distinct_values",
+    "values": [
+      "gt_label_active: new, reactivated, retained",
+      "gt_label_green_red: GT Đỏ, GT Xanh",
+      "gt_label_order: gt_order, mixed_order, agent_order",
+      "gt_label_order_detail: sa_order, gt_order, telesales_order, sa_order, telesales_order, gt_order, sa_order, telesales_order, gt_order, telesales_order, gt_order, sa_order",
+      "luong_ban_hang: luong_ban_hang_binh_thuong, luong_khong_qua_kho, luong_ban_hang_noi_bo",
+      "order_by_app: app_1seal",
+      "order_is_livestream: 1, 0",
+      "order_is_place_by_sa: 1",
+      "order_kpi_green_red: SO Xanh, SO Đỏ",
+      "order_market_type: existing_market",
+      "order_type: sa_order, telesales_order, gt_order",
+      "order_type_detail: Đơn hàng bình thường",
+      "order_type_nghiemthu: gt_order, telesales_order, sa_order, telesales_order_voucher",
+      "order_type_nghiemthu_mkt: gt_order, sa_order, telesales_order"
+    ]
+  },
+  "TABLE_START": "dp.omd.application.omd_bi_workspace.f_caresoft_call_agg": {
+    "type": "distinct_values",
+    "values": [
+      "call_status: meetAgent, miss",
+      "call_type_name: outgoing, incoming",
+      "engagement_type: OUTBOUND, INBOUND",
+      "is_call_accepted: 0, 1",
+      "level_gt: POS L4 - Khách hàng đã tải app VinShop, POS L2 - Khách hàng đã đước tư vấn POS, L1. Đã tác động chào hàng đến khách hàng, L2. Đã chào hàng với khách hàng, POS L6 - Khách hàng đã bật POS, L3. Có ra đơn, POS L3 - Khách hàng đồng ý dùng thử POS, L0. Cts mới, POS L5 - Khách hàng đã có tài khoản VinShop và sign up POS, POS L7 - Khách hàng đã dùng thử POS lần đầu và có lên đơn, POS L1 - Khách hàng quan tâm POS, POS L10 - Khách hàng mua gói HDDT&CKS",
+      "level_gt_detail: L1.3 GT thuê bao báo không liên lạc được, L1.7 Không tư vấn được do không đúng chân dung GT/horeca phủ lẻ, 176313, L3.3 Khách hàng chưa lên đơn thành công do trùng lịch SA CICO, 176311, 176315, L2.3 GT không đặt hàng do lý do khác, L1.9 Không tư vấn được do tài khoản bị trùng, L3.1 Khách hàng đã lên đơn thành công, đợi giao hàng, L2.2 GT từ chối đặt hàng do Oneshop không có mặt hàng khách hàng cần, 177448, 176304, L2.5 GT từ chối đặt hàng do không ưng toàn bộ hàng trong combo, L3.2 Khách hàng chưa lên đơn thành công do hết hàng, L3.1 Đã đặt hàng thành công, 176305, L1.6 Không tư vấn được do khách hàng nghe đến Oneshop đã từ chối nhận tư vấn, 176749, 176310, -1, L1.10 Không tư vấn được do không gặp được người có quyền quyết định, L2.2 GT nghe chào hàng nhưng không đặt hàng do không hài lòng về giá, L1.12 Call chăm sóc khách hàng, L2.4 GT không đặt hàng cho mặt hàng tele chào không phù hợp với GT, L1.5 Call chăm sóc khách hàng, L1.1 GT không nghe máy/Số máy báo bận, 176307, L3.4 Khách hàng chưa lên đơn thành công do chờ thông tin xuất hoá đơn, L1.4 Không tư vấn được do khách hàng chỉ muốn đặt hàng qua SA, L2.6 GT từ chối đặt hàng do không đủ giá trị đơn hàng tối thiểu, L1.2 GT Liên lạc được nhưng chưa được tư vấn, 176314, L2.1 GT từ chối đặt hàng do không có nhu cầu nhập hàng tại thời điểm hiện tại, L2.7 GT tiềm năng, đang xem xét, chưa đưa ra quyết định, L1.8 GT sai số/vô hiệu hoá trên 1seal/thuê bao báo 2 lần trở lên, L1.2 Không tư vấn được do khách hàng bận bán hàng không nghe được điện thoại, 176309, L1.11 Không tư vấn được cho không đúng đối tượng (nghỉ bán sai số), L1.1 Không tư vấn được do khách hàng không nghe máy, L2.1 GT nghe chào hàng nhưng không có nhu cầu nhập hàng tại thời điểm hiện tại, 176308, L3.2 Chưa đặt hàng thành công, L1.6 - Không đúng đối tượng (nghỉ bán, sai số..), L1.5 Không tư vấn được do khách hàng chỉ muốn tự đặt hàng trên app, 176312, L2.3 GT từ chối đặt hàng do không hài lòng về giá, 177451, 177449, L1.4 GT sai số/vô hiệu hoá trên 1seal/thuê bao báo 2 lần trở lên, L1.3 Không tư vấn được do khách hàng thuê bao không liên lạc được",
+      "source_engagement: SMART CALL, STANDARD CALL",
+      "status_code: 403, 587, 404, 400, 582, 406, 480, 703, 501, 502, 603, 415, 486, 487, 408, 200, 606, 500, 713"
+    ]
+  },
+  "TABLE_START": "dp.omd.semantic.firebase.f_firebase_merchant_event_pii": {
+    "type": "distinct_values",
+    "values": [
+      "device_mobile_brand_name: Vsmart, Cubot, Tecno, DEXP, Infinix, itel, Realme, OnePlus, Ulefone, TCL, OPPO, Unihertz, Nothing, DOOGEE, LG, Google, IIIF150, ZTE, POCO, Honor, Alcatel, Huawei, Sharp, Xiaomi, Nokia, Motorola, Meizu, Nuu, CAT, Fujitsu, China Phone, Sony, Apple, Benco, Vivo, Samsung, Blackview, Bphone, Asus, Lenovo",
+      "device_operating_system: iOS, Android",
+      "event_params_domain: pos, lite_pos, Platform Merchant"
+    ]
+  },
+  "TABLE_START": "dp.omd.semantic.omd_caresoft.f_omd_caresoft_ticket": {
+    "type": "distinct_values",
+    "values": [
+      "ticket_source: Web, Voice Out, Facebook, Api, Inbox Zalo ZNS, Voice Campaign, Inbox Facebook, Sms Out, ZCC Out, Voice, Inbox Zalo, Inbox Zalo Out",
+      "ticket_status: closed, new, sale, solved, open, pending"
+    ]
+  },
+  "TABLE_START": "dp.omd.application.dbt_dremio.rtb_gt_active_hist": {
+    "type": "distinct_values",
+    "values": [
+      "f_success_engaged: 6, 0, 3, 1, 4, 5, 2",
+      "gt_group: GT_OFF-Pilot, GT_OFF-New, GT_ON, GT_OFF-SA_OFF, F0, GT_ON-Normal, GT_ON-New, GT_OFF-Vacant, GT_OFF-Normal",
+      "gt_on_off: GT_ON, GT_OFF",
+      "gt_on_off_detail: GT_ON-New, GT_OFF, GT_ON",
+      "gt_segment_original: NA, GT non SA2, GT reactive, GT-ON-New2, GT off new, GT-ON-Pool2, GT-ON-Pool-non-Tele, GT-ON-Pool1, GT non tele, GT non SA1, GT non SA3, GT trong pool, GT-ON-ReActive3, GT SA focus, GT-ON-New1, GT-ON-ReActive2, GT selforder, GT-ON-ReActive1"
+    ]
+  },
+  "TABLE_START": "dp.omd.application.dbt_dremio.rtb_tele_call_hist": {
+    "type": "distinct_values",
+    "values": [
+      "final_zone: Tele, Tele L2, non-Tele",
+      "is_available_call: 1, 0",
+      "is_call: 1, 0",
+      "tele_lead: React_HRC_8185, anh.do6@onemount.com, thi.le@onemount.com_vinhlong, thi.le@onemount.com_travinh, React_HRC_8115, huong.nguyen33@onemount.com, sang.trinh@onemount.comHN2, anh.bui12@onemount.com, anh.nguyen97@onemount.comKP, lien.pham@onemount.com, sang.trinh@onemount.comKP, New_HRC_8185, phuong.pham5@onemount.com, New_HRC_8115, thi.le@onemount.com, anh.nguyen97@onemount.com"
+    ]
+  },
+  "TABLE_START": "dp.omd.semantic.omd_basedata.vb_omd_tracking_engagements": {
+    "type": "distinct_values",
+    "values": [
+      "is_valid_call: 1, 0",
+      "is_valid_call_accepted: 0, 1"
+    ]
+  },
+  "TABLE_START": "dp.omd.semantic.omd_basedata.vb_omd_tracking_promotion": {
+    "type": "distinct_values",
+    "values": [
+      "promotion_type: Promotion, DiscountRow"
+    ]
+  },
+  "TABLE_START": "dp.omd.semantic.omd_basedata.vb_omd_tracking_sale": {
+    "type": "distinct_values",
+    "values": [
+      "order_is_fake: 0",
+      "order_is_test: 0",
+      "product_final_status_converter_name: Cancelled, Success, Returned, 3PL pending, 1MG pending",
+      "sales_channel: MT, LitePOS, Retail Consignment, Marketplace, Sub-Distribution, Retail, HORECA, Virtual GT, Wholesale",
+      "source_services: RO_RETURN, SO, REPAIR"
+    ]
+  }
+}
